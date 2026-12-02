@@ -1,0 +1,1009 @@
+openapi: 3.0.3
+info:
+  title: ThinxFresh Device Management API
+  version: 1.0.0
+  description: REST API for registering, retrieving, updating and soft-deleting cold
+    chain monitoring devices.
+paths:
+  /api/v1/devices/:
+    get:
+      operationId: v1_devices_list
+      description: Returns active devices only. Supports searching, filtering, ordering
+        and pagination. Soft-deleted devices are excluded. Filters are combined using
+        AND. Invalid query parameters return HTTP 400. Empty results return HTTP 200.
+      summary: List and filter devices
+      parameters:
+      - in: query
+        name: battery_max
+        schema:
+          type: integer
+        description: 'Maximum battery percentage: 0 to 100.'
+      - in: query
+        name: battery_min
+        schema:
+          type: integer
+        description: 'Minimum battery percentage: 0 to 100.'
+      - in: query
+        name: device_status
+        schema:
+          type: string
+          enum:
+          - AVAILABLE
+          - IN_TRIP
+          - MAINTENANCE
+      - in: query
+        name: device_type
+        schema:
+          type: string
+          enum:
+          - TF6
+          - TF6S
+      - in: query
+        name: is_charging
+        schema:
+          type: string
+          enum:
+          - 'false'
+          - 'true'
+      - in: query
+        name: is_online
+        schema:
+          type: string
+          enum:
+          - 'false'
+          - 'true'
+      - in: query
+        name: location_type
+        schema:
+          type: string
+          enum:
+          - CELL
+          - GPS
+          - WIFI
+      - in: query
+        name: movement_status
+        schema:
+          type: string
+          enum:
+          - IDLE
+          - MOVING
+      - in: query
+        name: ordering
+        schema:
+          type: string
+          enum:
+          - -battery_percentage
+          - -created_at
+          - -device_name
+          - -last_reported_at
+          - battery_percentage
+          - created_at
+          - device_name
+          - last_reported_at
+          default: -created_at
+      - in: query
+        name: page
+        schema:
+          type: integer
+          default: 1
+        description: Positive page number.
+      - in: query
+        name: page_size
+        schema:
+          type: integer
+          default: 10
+        description: 'Number of records per page: 1 to 100.'
+      - in: query
+        name: reported_from
+        schema:
+          type: string
+          format: date-time
+        description: Inclusive timezone-aware start timestamp.
+      - in: query
+        name: reported_to
+        schema:
+          type: string
+          format: date-time
+        description: Inclusive timezone-aware end timestamp.
+      - in: query
+        name: search
+        schema:
+          type: string
+        description: Search by device ID, name or serial number.
+      - in: query
+        name: temperature_max
+        schema:
+          type: number
+        description: 'Maximum temperature: -80 to 100.'
+      - in: query
+        name: temperature_min
+        schema:
+          type: number
+        description: 'Minimum temperature: -80 to 100.'
+      tags:
+      - Devices
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceListResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    post:
+      operationId: v1_devices_create
+      description: Registers a synthetic cold chain device. All 30 client fields are
+        required. Duplicate identifiers, including identifiers of soft-deleted devices,
+        return HTTP 409.
+      summary: Register a device
+      tags:
+      - Devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          headers:
+            Location:
+              schema:
+                type: string
+              description: URL of the created device.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+  /api/v1/devices/{id}/:
+    get:
+      operationId: v1_devices_retrieve
+      description: Returns a single active device. Missing and soft-deleted devices
+        return HTTP 404.
+      summary: Retrieve a device by UUID
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this device.
+        required: true
+      tags:
+      - Devices
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    put:
+      operationId: v1_devices_update
+      description: Requires all 27 mutable fields. Device ID, serial number and IMEI
+        are immutable. Soft-deleted devices cannot be updated.
+      summary: Fully update a device
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this device.
+        required: true
+      tags:
+      - Devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceUpdateRequest'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    patch:
+      operationId: v1_devices_partial_update
+      description: Accepts a non-empty subset of mutable fields. Omitted fields remain
+        unchanged. Validation is applied to the merged device state.
+      summary: Partially update a device
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this device.
+        required: true
+      tags:
+      - Devices
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDeviceUpdateRequest'
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceResponse'
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '415':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+    delete:
+      operationId: v1_devices_destroy
+      description: Marks the device as deleted without physically removing its PostgreSQL
+        row. IN_TRIP devices cannot be deleted. Deleted identifiers cannot be reused.
+        Repeated deletion returns HTTP 404.
+      summary: Soft-delete a device
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this device.
+        required: true
+      tags:
+      - Devices
+      security:
+      - {}
+      responses:
+        '204':
+          description: Device soft-deleted. No response body.
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: ''
+components:
+  schemas:
+    Device:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        device_id:
+          type: string
+          maxLength: 30
+        device_name:
+          type: string
+          maxLength: 100
+          minLength: 3
+        device_type:
+          $ref: '#/components/schemas/DeviceTypeEnum'
+        serial_number:
+          type: string
+          maxLength: 30
+        imei:
+          type: string
+          maxLength: 15
+        iccid:
+          type: string
+          maxLength: 20
+        manufacturer:
+          type: string
+          maxLength: 80
+          minLength: 2
+        model_number:
+          type: string
+          maxLength: 40
+          minLength: 2
+        hardware_version:
+          type: string
+          maxLength: 20
+        firmware_version:
+          type: string
+          maxLength: 20
+        battery_percentage:
+          type: integer
+          maximum: 100
+          minimum: 0
+        signal_strength:
+          type: integer
+          maximum: 0
+          minimum: -120
+        temperature:
+          type: number
+          format: double
+          maximum: 100
+          minimum: -80
+        humidity:
+          type: number
+          format: double
+          maximum: 100
+          minimum: 0
+        latitude:
+          type: number
+          format: double
+          maximum: 90
+          minimum: -90
+        longitude:
+          type: number
+          format: double
+          maximum: 180
+          minimum: -180
+        location_type:
+          $ref: '#/components/schemas/LocationTypeEnum'
+        power_source:
+          $ref: '#/components/schemas/PowerSourceEnum'
+        is_charging:
+          type: boolean
+        is_online:
+          type: boolean
+        movement_status:
+          $ref: '#/components/schemas/MovementStatusEnum'
+        device_status:
+          $ref: '#/components/schemas/DeviceStatusEnum'
+        sampling_interval:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        upload_interval:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        last_reported_at:
+          type: string
+          format: date-time
+        manufactured_on:
+          type: string
+          format: date
+        registered_on:
+          type: string
+          format: date
+        contact_email:
+          type: string
+          format: email
+          maxLength: 254
+        contact_phone:
+          type: string
+          maxLength: 16
+        description:
+          type: string
+          maxLength: 500
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        is_deleted:
+          type: boolean
+          readOnly: true
+        deleted_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - battery_percentage
+      - contact_email
+      - contact_phone
+      - created_at
+      - deleted_at
+      - description
+      - device_id
+      - device_name
+      - device_status
+      - device_type
+      - firmware_version
+      - hardware_version
+      - humidity
+      - iccid
+      - id
+      - imei
+      - is_charging
+      - is_deleted
+      - is_online
+      - last_reported_at
+      - latitude
+      - location_type
+      - longitude
+      - manufactured_on
+      - manufacturer
+      - model_number
+      - movement_status
+      - power_source
+      - registered_on
+      - sampling_interval
+      - serial_number
+      - signal_strength
+      - temperature
+      - updated_at
+      - upload_interval
+    DeviceListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        count:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Device'
+      required:
+      - count
+      - page
+      - page_size
+      - results
+      - success
+    DeviceRequest:
+      type: object
+      properties:
+        device_id:
+          type: string
+          minLength: 1
+          maxLength: 30
+        device_name:
+          type: string
+          minLength: 3
+          maxLength: 100
+        device_type:
+          $ref: '#/components/schemas/DeviceTypeEnum'
+        serial_number:
+          type: string
+          minLength: 1
+          maxLength: 30
+        imei:
+          type: string
+          minLength: 1
+          maxLength: 15
+        iccid:
+          type: string
+          minLength: 1
+          maxLength: 20
+        manufacturer:
+          type: string
+          minLength: 2
+          maxLength: 80
+        model_number:
+          type: string
+          minLength: 2
+          maxLength: 40
+        hardware_version:
+          type: string
+          minLength: 1
+          maxLength: 20
+        firmware_version:
+          type: string
+          minLength: 1
+          maxLength: 20
+        battery_percentage:
+          type: integer
+          maximum: 100
+          minimum: 0
+        signal_strength:
+          type: integer
+          maximum: 0
+          minimum: -120
+        temperature:
+          type: number
+          format: double
+          maximum: 100
+          minimum: -80
+        humidity:
+          type: number
+          format: double
+          maximum: 100
+          minimum: 0
+        latitude:
+          type: number
+          format: double
+          maximum: 90
+          minimum: -90
+        longitude:
+          type: number
+          format: double
+          maximum: 180
+          minimum: -180
+        location_type:
+          $ref: '#/components/schemas/LocationTypeEnum'
+        power_source:
+          $ref: '#/components/schemas/PowerSourceEnum'
+        is_charging:
+          type: boolean
+        is_online:
+          type: boolean
+        movement_status:
+          $ref: '#/components/schemas/MovementStatusEnum'
+        device_status:
+          $ref: '#/components/schemas/DeviceStatusEnum'
+        sampling_interval:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        upload_interval:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        last_reported_at:
+          type: string
+          format: date-time
+        manufactured_on:
+          type: string
+          format: date
+        registered_on:
+          type: string
+          format: date
+        contact_email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        contact_phone:
+          type: string
+          minLength: 1
+          maxLength: 16
+        description:
+          type: string
+          maxLength: 500
+      required:
+      - battery_percentage
+      - contact_email
+      - contact_phone
+      - description
+      - device_id
+      - device_name
+      - device_status
+      - device_type
+      - firmware_version
+      - hardware_version
+      - humidity
+      - iccid
+      - imei
+      - is_charging
+      - is_online
+      - last_reported_at
+      - latitude
+      - location_type
+      - longitude
+      - manufactured_on
+      - manufacturer
+      - model_number
+      - movement_status
+      - power_source
+      - registered_on
+      - sampling_interval
+      - serial_number
+      - signal_strength
+      - temperature
+      - upload_interval
+    DeviceResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          $ref: '#/components/schemas/Device'
+      required:
+      - data
+      - success
+    DeviceStatusEnum:
+      enum:
+      - AVAILABLE
+      - IN_TRIP
+      - MAINTENANCE
+      type: string
+      description: |-
+        * `AVAILABLE` - Available
+        * `IN_TRIP` - In Trip
+        * `MAINTENANCE` - Maintenance
+    DeviceTypeEnum:
+      enum:
+      - TF6
+      - TF6S
+      type: string
+      description: |-
+        * `TF6` - TF6
+        * `TF6S` - TF6S
+    DeviceUpdateRequest:
+      type: object
+      properties:
+        device_name:
+          type: string
+          minLength: 3
+          maxLength: 100
+        device_type:
+          $ref: '#/components/schemas/DeviceTypeEnum'
+        iccid:
+          type: string
+          minLength: 1
+          maxLength: 20
+        manufacturer:
+          type: string
+          minLength: 2
+          maxLength: 80
+        model_number:
+          type: string
+          minLength: 2
+          maxLength: 40
+        hardware_version:
+          type: string
+          minLength: 1
+          maxLength: 20
+        firmware_version:
+          type: string
+          minLength: 1
+          maxLength: 20
+        battery_percentage:
+          type: integer
+          maximum: 100
+          minimum: 0
+        signal_strength:
+          type: integer
+          maximum: 0
+          minimum: -120
+        temperature:
+          type: number
+          format: double
+          maximum: 100
+          minimum: -80
+        humidity:
+          type: number
+          format: double
+          maximum: 100
+          minimum: 0
+        latitude:
+          type: number
+          format: double
+          maximum: 90
+          minimum: -90
+        longitude:
+          type: number
+          format: double
+          maximum: 180
+          minimum: -180
+        location_type:
+          $ref: '#/components/schemas/LocationTypeEnum'
+        power_source:
+          $ref: '#/components/schemas/PowerSourceEnum'
+        is_charging:
+          type: boolean
+        is_online:
+          type: boolean
+        movement_status:
+          $ref: '#/components/schemas/MovementStatusEnum'
+        device_status:
+          $ref: '#/components/schemas/DeviceStatusEnum'
+        sampling_interval:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        upload_interval:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        last_reported_at:
+          type: string
+          format: date-time
+        manufactured_on:
+          type: string
+          format: date
+        registered_on:
+          type: string
+          format: date
+        contact_email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        contact_phone:
+          type: string
+          minLength: 1
+          maxLength: 16
+        description:
+          type: string
+          maxLength: 500
+      required:
+      - battery_percentage
+      - contact_email
+      - contact_phone
+      - description
+      - device_name
+      - device_status
+      - device_type
+      - firmware_version
+      - hardware_version
+      - humidity
+      - iccid
+      - is_charging
+      - is_online
+      - last_reported_at
+      - latitude
+      - location_type
+      - longitude
+      - manufactured_on
+      - manufacturer
+      - model_number
+      - movement_status
+      - power_source
+      - registered_on
+      - sampling_interval
+      - signal_strength
+      - temperature
+      - upload_interval
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+      required:
+      - errors
+      - message
+      - success
+    LocationTypeEnum:
+      enum:
+      - GPS
+      - WIFI
+      - CELL
+      type: string
+      description: |-
+        * `GPS` - GPS
+        * `WIFI` - WiFi
+        * `CELL` - Cell
+    MovementStatusEnum:
+      enum:
+      - MOVING
+      - IDLE
+      type: string
+      description: |-
+        * `MOVING` - Moving
+        * `IDLE` - Idle
+    PatchedDeviceUpdateRequest:
+      type: object
+      properties:
+        device_name:
+          type: string
+          minLength: 3
+          maxLength: 100
+        device_type:
+          $ref: '#/components/schemas/DeviceTypeEnum'
+        iccid:
+          type: string
+          minLength: 1
+          maxLength: 20
+        manufacturer:
+          type: string
+          minLength: 2
+          maxLength: 80
+        model_number:
+          type: string
+          minLength: 2
+          maxLength: 40
+        hardware_version:
+          type: string
+          minLength: 1
+          maxLength: 20
+        firmware_version:
+          type: string
+          minLength: 1
+          maxLength: 20
+        battery_percentage:
+          type: integer
+          maximum: 100
+          minimum: 0
+        signal_strength:
+          type: integer
+          maximum: 0
+          minimum: -120
+        temperature:
+          type: number
+          format: double
+          maximum: 100
+          minimum: -80
+        humidity:
+          type: number
+          format: double
+          maximum: 100
+          minimum: 0
+        latitude:
+          type: number
+          format: double
+          maximum: 90
+          minimum: -90
+        longitude:
+          type: number
+          format: double
+          maximum: 180
+          minimum: -180
+        location_type:
+          $ref: '#/components/schemas/LocationTypeEnum'
+        power_source:
+          $ref: '#/components/schemas/PowerSourceEnum'
+        is_charging:
+          type: boolean
+        is_online:
+          type: boolean
+        movement_status:
+          $ref: '#/components/schemas/MovementStatusEnum'
+        device_status:
+          $ref: '#/components/schemas/DeviceStatusEnum'
+        sampling_interval:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        upload_interval:
+          type: integer
+          maximum: 1440
+          minimum: 1
+        last_reported_at:
+          type: string
+          format: date-time
+        manufactured_on:
+          type: string
+          format: date
+        registered_on:
+          type: string
+          format: date
+        contact_email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        contact_phone:
+          type: string
+          minLength: 1
+          maxLength: 16
+        description:
+          type: string
+          maxLength: 500
+    PowerSourceEnum:
+      enum:
+      - BATTERY
+      - EXTERNAL
+      type: string
+      description: |-
+        * `BATTERY` - Battery
+        * `EXTERNAL` - External
