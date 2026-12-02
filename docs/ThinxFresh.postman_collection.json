@@ -1,13 +1,13 @@
 {
   "info": {
-    "_postman_id": "f17b9625-816f-4c5f-9919-533bd09056c9",
-    "name": "ThinxFresh - Device Management API",
-    "description": "ThinxFresh Device Management assessment. Start the local Django server and run python manage.py seed_devices before running the whole collection in its saved order. Uses synthetic identifiers generated on registration, captures UUIDs from API responses, and soft-deletes only the device created during the run. Seed-dependent tests assume the assignment seed data is unchanged (particularly devices 002, 003 and 005). Run the complete collection, not the negative folder alone, to initialize variables. Individual field and filter coverage is also provided by the PostgreSQL integration tests.",
+    "_postman_id": "aad6fbe0-b007-47c3-8e38-f8a86d1a69e4",
+    "name": "ThinxFresh - Final Ordered Assessment",
+    "description": "Run all 32 requests in numeric order with the Django server running and assignment seed data present. Flat collection prevents folders being run before registration. Generates fresh synthetic identifiers on registration, captures UUIDs, and soft-deletes only the run-created device. Seed-dependent tests require unchanged seed devices 002, 003 and 005.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "01 - Register Device",
+      "name": "01 | 01 - Register Device",
       "event": [
         {
           "listen": "prerequest",
@@ -99,7 +99,7 @@
       "response": []
     },
     {
-      "name": "02 - List Devices",
+      "name": "02 | 02 - List Devices",
       "event": [
         {
           "listen": "test",
@@ -154,7 +154,7 @@
       "response": []
     },
     {
-      "name": "03 - Retrieve Single Device",
+      "name": "03 | 03 - Retrieve Single Device",
       "event": [
         {
           "listen": "test",
@@ -197,7 +197,7 @@
       "response": []
     },
     {
-      "name": "04 - Full Update Device",
+      "name": "04 | 04 - Full Update Device",
       "event": [
         {
           "listen": "test",
@@ -256,7 +256,7 @@
       "response": []
     },
     {
-      "name": "05 - Partial Update Device",
+      "name": "05 | 05 - Partial Update Device",
       "event": [
         {
           "listen": "test",
@@ -320,7 +320,7 @@
       "response": []
     },
     {
-      "name": "06 - Soft Delete Device",
+      "name": "06 | 06 - Soft Delete Device",
       "event": [
         {
           "listen": "test",
@@ -361,1674 +361,1664 @@
       "response": []
     },
     {
-      "name": "Search, Filtering and Pagination",
-      "item": [
+      "name": "07 | Combined Filtering",
+      "event": [
         {
-          "name": "Combined Filtering",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Combined filtering successful\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is true\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(true);",
-                  "});",
-                  "",
-                  "pm.test(\"Exactly one matching device returned\", function () {",
-                  "    const response = pm.response.json();",
-                  "",
-                  "    pm.expect(response.count).to.eql(1);",
-                  "    pm.expect(response.results.length).to.eql(1);",
-                  "});",
-                  "",
-                  "pm.test(\"Correct device is returned\", function () {",
-                  "    const device = pm.response.json().results[0];",
-                  "",
-                  "    pm.expect(device.device_id).to.eql(\"MOCK-TF600003\");",
-                  "});",
-                  "",
-                  "pm.test(\"All combined filter conditions are satisfied\", function () {",
-                  "    pm.response.json().results.forEach(function (device) {",
-                  "        pm.expect(device.device_type).to.eql(\"TF6\");",
-                  "        pm.expect(device.is_online).to.eql(true);",
-                  "        pm.expect(device.battery_percentage).to.be.within(0, 20);",
-                  "        pm.expect(device.is_deleted).to.eql(false);",
-                  "    });",
-                  "});",
-                  "",
-                  "pm.test(\"Pagination values are correct\", function () {",
-                  "    const response = pm.response.json();",
-                  "",
-                  "    pm.expect(response.page).to.eql(1);",
-                  "    pm.expect(response.page_size).to.eql(10);",
-                  "});"
-                ]
-              }
-            }
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Combined filtering successful\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response success is true\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});",
+              "",
+              "pm.test(\"Exactly one matching device returned\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.count).to.eql(1);",
+              "    pm.expect(response.results.length).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Correct device is returned\", function () {",
+              "    const device = pm.response.json().results[0];",
+              "",
+              "    pm.expect(device.device_id).to.eql(\"MOCK-TF600003\");",
+              "});",
+              "",
+              "pm.test(\"All combined filter conditions are satisfied\", function () {",
+              "    pm.response.json().results.forEach(function (device) {",
+              "        pm.expect(device.device_type).to.eql(\"TF6\");",
+              "        pm.expect(device.is_online).to.eql(true);",
+              "        pm.expect(device.battery_percentage).to.be.within(0, 20);",
+              "        pm.expect(device.is_deleted).to.eql(false);",
+              "    });",
+              "});",
+              "",
+              "pm.test(\"Pagination values are correct\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.page).to.eql(1);",
+              "    pm.expect(response.page_size).to.eql(10);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/?device_type=TF6&is_online=true&battery_max=20&ordering=-battery_percentage&page=1&page_size=10",
+          "host": [
+            "{{base_url}}"
           ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/?device_type=TF6&is_online=true&battery_max=20&ordering=-battery_percentage&page=1&page_size=10",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "device_type",
-                  "value": "TF6"
-                },
-                {
-                  "key": "is_online",
-                  "value": "true"
-                },
-                {
-                  "key": "battery_max",
-                  "value": "20"
-                },
-                {
-                  "key": "ordering",
-                  "value": "-battery_percentage"
-                },
-                {
-                  "key": "page",
-                  "value": "1"
-                },
-                {
-                  "key": "page_size",
-                  "value": "10"
-                }
-              ]
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ],
+          "query": [
+            {
+              "key": "device_type",
+              "value": "TF6"
+            },
+            {
+              "key": "is_online",
+              "value": "true"
+            },
+            {
+              "key": "battery_max",
+              "value": "20"
+            },
+            {
+              "key": "ordering",
+              "value": "-battery_percentage"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "page_size",
+              "value": "10"
             }
-          },
-          "response": []
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 | Out-of-range Pagination",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Out-of-range pagination returns HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response success is true\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(true);",
+              "});",
+              "",
+              "pm.test(\"Total filtered count is a non-negative integer\", function () {",
+              "    pm.expect(pm.response.json().count).to.be.a(\"number\").and.at.least(0);",
+              "});",
+              "",
+              "pm.test(\"Requested page is 100\", function () {",
+              "    pm.expect(pm.response.json().page).to.eql(100);",
+              "});",
+              "",
+              "pm.test(\"Page size is ten\", function () {",
+              "    pm.expect(pm.response.json().page_size).to.eql(10);",
+              "});",
+              "",
+              "pm.test(\"Results array is empty\", function () {",
+              "    pm.expect(pm.response.json().results).to.eql([]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/?page=100&page_size=10",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "100"
+            },
+            {
+              "key": "page_size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09 | 01 - Missing Required Field",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Missing required field returns HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "pm.test(\"Errors object is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.be.an(\"object\");",
+              "});",
+              "",
+              "pm.test(\"Missing device_name error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"device_name\");",
+              "",
+              "    pm.expect(pm.response.json().errors.device_name)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
         },
-        {
-          "name": "Out-of-range Pagination",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Out-of-range pagination returns HTTP 200\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is true\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(true);",
-                  "});",
-                  "",
-                  "pm.test(\"Total filtered count is a non-negative integer\", function () {",
-                  "    pm.expect(pm.response.json().count).to.be.a(\"number\").and.at.least(0);",
-                  "});",
-                  "",
-                  "pm.test(\"Requested page is 100\", function () {",
-                  "    pm.expect(pm.response.json().page).to.eql(100);",
-                  "});",
-                  "",
-                  "pm.test(\"Page size is ten\", function () {",
-                  "    pm.expect(pm.response.json().page_size).to.eql(10);",
-                  "});",
-                  "",
-                  "pm.test(\"Results array is empty\", function () {",
-                  "    pm.expect(pm.response.json().results).to.eql([]);",
-                  "});"
-                ]
-              }
-            }
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
           ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/?page=100&page_size=10",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "page",
-                  "value": "100"
-                },
-                {
-                  "key": "page_size",
-                  "value": "10"
-                }
-              ]
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10 | 02 - Explicit Null Value",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Null value returns HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "pm.test(\"Device name validation error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"device_name\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.device_name)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": null,\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
-          },
-          "response": []
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11 | 03 - Unknown Field Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Unknown field returns HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "pm.test(\"Unknown field error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"unknown_field\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.unknown_field)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\",\n    \"unknown_field\": \"invalid value\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12 | 04 - Incorrect JSON Data Type",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Incorrect data types return HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "const invalidFields = [",
+              "    \"battery_percentage\",",
+              "    \"temperature\",",
+              "    \"is_charging\",",
+              "    \"is_online\",",
+              "    \"sampling_interval\"",
+              "];",
+              "",
+              "invalidFields.forEach(function (field) {",
+              "    pm.test(field + \" rejects incorrect data type\", function () {",
+              "        const errors = pm.response.json().errors;",
+              "",
+              "        pm.expect(errors).to.have.property(field);",
+              "        pm.expect(errors[field])",
+              "            .to.be.an(\"array\").that.is.not.empty;",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": \"85\",\n    \"signal_strength\": -68,\n    \"temperature\": \"5.25\",\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": \"false\",\n    \"is_online\": \"true\",\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5.5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13 | 05 - Read-only Field Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Read-only fields return HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "const readOnlyFields = [",
+              "    \"id\",",
+              "    \"created_at\",",
+              "    \"updated_at\",",
+              "    \"is_deleted\",",
+              "    \"deleted_at\"",
+              "];",
+              "",
+              "readOnlyFields.forEach(function (field) {",
+              "    pm.test(field + \" rejects client input\", function () {",
+              "        const errors = pm.response.json().errors;",
+              "",
+              "        pm.expect(errors).to.have.property(field);",
+              "",
+              "        pm.expect(errors[field])",
+              "            .to.be.an(\"array\").that.is.not.empty;",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\",\n    \"id\": \"11111111-1111-4111-8111-111111111111\",\n    \"created_at\": \"2026-11-30T08:30:00Z\",\n    \"updated_at\": \"2026-11-30T08:30:00Z\",\n    \"is_deleted\": false,\n    \"deleted_at\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "14 | 06 - Duplicate Device ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Duplicate device ID returns HTTP 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Conflict message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.be.a(\"string\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Device ID conflict error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"device_id\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.device_id)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"MOCK-TF600002\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "15 | 07 - Duplicate Serial Number",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Duplicate serial number returns HTTP 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Conflict message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.be.a(\"string\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"Serial number conflict error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"serial_number\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.serial_number)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"MOCKSN000002\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "16 | 08 - Duplicate IMEI",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Duplicate IMEI returns HTTP 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Conflict message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.be.a(\"string\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"IMEI conflict error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"imei\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.imei)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"000000000000026\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "17 | 09 - Duplicate ICCID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Duplicate ICCID returns HTTP 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Conflict message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.be.a(\"string\").that.is.not.empty;",
+              "});",
+              "",
+              "pm.test(\"ICCID conflict error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"iccid\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.iccid)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"0000000000000000002\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "18 | 10 - Invalid IMEI Checksum",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Invalid IMEI checksum returns HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "pm.test(\"IMEI validation error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"imei\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.imei)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"000000000000084\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "19 | 11 - Invalid Enum Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Invalid enum values return HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "const invalidFields = [",
+              "    \"device_type\",",
+              "    \"location_type\",",
+              "    \"power_source\",",
+              "    \"movement_status\",",
+              "    \"device_status\"",
+              "];",
+              "",
+              "invalidFields.forEach(function (field) {",
+              "    pm.test(field + \" rejects invalid enum value\", function () {",
+              "        const errors = pm.response.json().errors;",
+              "",
+              "        pm.expect(errors).to.have.property(field);",
+              "",
+              "        pm.expect(errors[field])",
+              "            .to.be.an(\"array\").that.is.not.empty;",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF7\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"BLUETOOTH\",\n    \"power_source\": \"SOLAR\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"RUNNING\",\n    \"device_status\": \"ACTIVE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "20 | 12 - Invalid Email Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Invalid email returns HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "pm.test(\"Email validation error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"contact_email\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.contact_email)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"invalid-email\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "21 | 13 - Invalid Phone Number",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Invalid phone number returns HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "pm.test(\"Phone number validation error is returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"contact_phone\");",
+              "});",
+              "",
+              "pm.test(\"Field error is a non-empty array\", function () {",
+              "    pm.expect(pm.response.json().errors.contact_phone)",
+              "        .to.be.an(\"array\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "22 | 14A - Invalid Numeric Range",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Invalid values return HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation failed message is returned\", function () {",
+              "    pm.expect(pm.response.json().message)",
+              "        .to.eql(\"Validation failed\");",
+              "});",
+              "",
+              "const invalidFields = [",
+              "    \"battery_percentage\",",
+              "    \"signal_strength\",",
+              "    \"temperature\",",
+              "    \"humidity\",",
+              "    \"latitude\",",
+              "    \"longitude\",",
+              "    \"sampling_interval\",",
+              "    \"upload_interval\"",
+              "];",
+              "",
+              "invalidFields.forEach(function (field) {",
+              "    pm.test(field + \" rejects invalid value\", function () {",
+              "        pm.expect(pm.response.json().errors)",
+              "            .to.have.property(field);",
+              "",
+              "        pm.expect(pm.response.json().errors[field])",
+              "            .to.be.an(\"array\").that.is.not.empty;",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 101,\n    \"signal_strength\": -121,\n    \"temperature\": 101,\n    \"humidity\": 105,\n    \"latitude\": 91,\n    \"longitude\": 181,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 0,\n    \"upload_interval\": 1441,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "23 | 14B - Invalid Date",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Future report returns HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Future last_reported_at rejected\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.success).to.eql(false);",
+              "    pm.expect(data.errors).to.have.property(\"last_reported_at\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2099-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "24 | 15 - Invalid Cross-field Validation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Invalid upload interval rejected\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"upload_interval\");",
+              "});",
+              "",
+              "pm.test(\"Invalid charging combination rejected\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"is_charging\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": true,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 12,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "25 | Setup - Capture active seed UUID (005)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/?search=MOCK-TF600005",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "MOCK-TF600005"
+            }
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"active_seed_uuid\", \"\");",
+              "pm.test(\"Active seed device is available\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const row = pm.response.json().results.find(d => d.device_id === \"MOCK-TF600005\");",
+              "    pm.expect(row, \"Run python manage.py seed_devices first\").to.exist;",
+              "    pm.expect(row.power_source).to.eql(\"BATTERY\");",
+              "    pm.collectionVariables.set(\"active_seed_uuid\", row.id);",
+              "});"
+            ]
+          }
         }
       ]
     },
     {
-      "name": "Negative Validation Tests",
-      "item": [
+      "name": "26 | 16 - PUT Missing Mutable Field",
+      "event": [
         {
-          "name": "01 - Missing Required Field",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Missing required field returns HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "pm.test(\"Errors object is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.be.an(\"object\");",
-                  "});",
-                  "",
-                  "pm.test(\"Missing device_name error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"device_name\");",
-                  "",
-                  "    pm.expect(pm.response.json().errors.device_name)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Missing mutable field is rejected\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"device_name\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_type\": \"TF6\",\n    \"iccid\": \"0000000000000000005\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 45,\n    \"signal_strength\": -68,\n    \"temperature\": 7.1,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": false,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator5@example.com\",\n    \"contact_phone\": \"+12025550105\",\n    \"description\": \"Synthetic cold chain tracker.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
+          }
         },
-        {
-          "name": "02 - Explicit Null Value",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Null value returns HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "pm.test(\"Device name validation error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"device_name\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.device_name)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/{{active_seed_uuid}}/",
+          "host": [
+            "{{base_url}}"
           ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": null,\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "{{active_seed_uuid}}",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "27 | 17 - PATCH Invalid Merged State",
+      "event": [
         {
-          "name": "03 - Unknown Field Validation",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Unknown field returns HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "pm.test(\"Unknown field error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"unknown_field\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.unknown_field)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Invalid merged state is rejected\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.have.property(\"is_charging\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"is_charging\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
             }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/{{active_seed_uuid}}/",
+          "host": [
+            "{{base_url}}"
           ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\",\n    \"unknown_field\": \"invalid value\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "{{active_seed_uuid}}",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "28 | 18 - Invalid Query Parameters",
+      "event": [
         {
-          "name": "04 - Incorrect JSON Data Type",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Incorrect data types return HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "const invalidFields = [",
-                  "    \"battery_percentage\",",
-                  "    \"temperature\",",
-                  "    \"is_charging\",",
-                  "    \"is_online\",",
-                  "    \"sampling_interval\"",
-                  "];",
-                  "",
-                  "invalidFields.forEach(function (field) {",
-                  "    pm.test(field + \" rejects incorrect data type\", function () {",
-                  "        const errors = pm.response.json().errors;",
-                  "",
-                  "        pm.expect(errors).to.have.property(field);",
-                  "        pm.expect(errors[field])",
-                  "            .to.be.an(\"array\").that.is.not.empty;",
-                  "    });",
-                  "});"
-                ]
-              }
-            }
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Validation errors are returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.be.an(\"object\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/?device_type=TF7&battery_min=80&battery_max=20&ordering=invalid_field&page=0&page_size=101",
+          "host": [
+            "{{base_url}}"
           ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": \"85\",\n    \"signal_strength\": -68,\n    \"temperature\": \"5.25\",\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": \"false\",\n    \"is_online\": \"true\",\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5.5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "05 - Read-only Field Validation",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Read-only fields return HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "const readOnlyFields = [",
-                  "    \"id\",",
-                  "    \"created_at\",",
-                  "    \"updated_at\",",
-                  "    \"is_deleted\",",
-                  "    \"deleted_at\"",
-                  "];",
-                  "",
-                  "readOnlyFields.forEach(function (field) {",
-                  "    pm.test(field + \" rejects client input\", function () {",
-                  "        const errors = pm.response.json().errors;",
-                  "",
-                  "        pm.expect(errors).to.have.property(field);",
-                  "",
-                  "        pm.expect(errors[field])",
-                  "            .to.be.an(\"array\").that.is.not.empty;",
-                  "    });",
-                  "});"
-                ]
-              }
-            }
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
           ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\",\n    \"id\": \"11111111-1111-4111-8111-111111111111\",\n    \"created_at\": \"2026-11-30T08:30:00Z\",\n    \"updated_at\": \"2026-11-30T08:30:00Z\",\n    \"is_deleted\": false,\n    \"deleted_at\": null\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "06 - Duplicate Device ID",
-          "event": [
+          "query": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Duplicate device ID returns HTTP 409\", function () {",
-                  "    pm.response.to.have.status(409);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Conflict message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.be.a(\"string\").that.is.not.empty;",
-                  "});",
-                  "",
-                  "pm.test(\"Device ID conflict error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"device_id\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.device_id)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"MOCK-TF600002\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "key": "device_type",
+              "value": "TF7"
             },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "07 - Duplicate Serial Number",
-          "event": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Duplicate serial number returns HTTP 409\", function () {",
-                  "    pm.response.to.have.status(409);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Conflict message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.be.a(\"string\").that.is.not.empty;",
-                  "});",
-                  "",
-                  "pm.test(\"Serial number conflict error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"serial_number\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.serial_number)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"MOCKSN000002\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "key": "battery_min",
+              "value": "80"
             },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "08 - Duplicate IMEI",
-          "event": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Duplicate IMEI returns HTTP 409\", function () {",
-                  "    pm.response.to.have.status(409);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Conflict message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.be.a(\"string\").that.is.not.empty;",
-                  "});",
-                  "",
-                  "pm.test(\"IMEI conflict error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"imei\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.imei)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"000000000000026\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "key": "battery_max",
+              "value": "20"
             },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "09 - Duplicate ICCID",
-          "event": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Duplicate ICCID returns HTTP 409\", function () {",
-                  "    pm.response.to.have.status(409);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Conflict message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.be.a(\"string\").that.is.not.empty;",
-                  "});",
-                  "",
-                  "pm.test(\"ICCID conflict error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"iccid\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.iccid)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"0000000000000000002\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "key": "ordering",
+              "value": "invalid_field"
             },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "10 - Invalid IMEI Checksum",
-          "event": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Invalid IMEI checksum returns HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "pm.test(\"IMEI validation error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"imei\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.imei)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"000000000000084\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "key": "page",
+              "value": "0"
             },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "11 - Invalid Enum Validation",
-          "event": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Invalid enum values return HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "const invalidFields = [",
-                  "    \"device_type\",",
-                  "    \"location_type\",",
-                  "    \"power_source\",",
-                  "    \"movement_status\",",
-                  "    \"device_status\"",
-                  "];",
-                  "",
-                  "invalidFields.forEach(function (field) {",
-                  "    pm.test(field + \" rejects invalid enum value\", function () {",
-                  "        const errors = pm.response.json().errors;",
-                  "",
-                  "        pm.expect(errors).to.have.property(field);",
-                  "",
-                  "        pm.expect(errors[field])",
-                  "            .to.be.an(\"array\").that.is.not.empty;",
-                  "    });",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF7\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"BLUETOOTH\",\n    \"power_source\": \"SOLAR\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"RUNNING\",\n    \"device_status\": \"ACTIVE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "12 - Invalid Email Validation",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Invalid email returns HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "pm.test(\"Email validation error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"contact_email\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.contact_email)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"invalid-email\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "13 - Invalid Phone Number",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Invalid phone number returns HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "pm.test(\"Phone number validation error is returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"contact_phone\");",
-                  "});",
-                  "",
-                  "pm.test(\"Field error is a non-empty array\", function () {",
-                  "    pm.expect(pm.response.json().errors.contact_phone)",
-                  "        .to.be.an(\"array\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "14A - Invalid Numeric Range",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Invalid values return HTTP 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation failed message is returned\", function () {",
-                  "    pm.expect(pm.response.json().message)",
-                  "        .to.eql(\"Validation failed\");",
-                  "});",
-                  "",
-                  "const invalidFields = [",
-                  "    \"battery_percentage\",",
-                  "    \"signal_strength\",",
-                  "    \"temperature\",",
-                  "    \"humidity\",",
-                  "    \"latitude\",",
-                  "    \"longitude\",",
-                  "    \"sampling_interval\",",
-                  "    \"upload_interval\"",
-                  "];",
-                  "",
-                  "invalidFields.forEach(function (field) {",
-                  "    pm.test(field + \" rejects invalid value\", function () {",
-                  "        pm.expect(pm.response.json().errors)",
-                  "            .to.have.property(field);",
-                  "",
-                  "        pm.expect(pm.response.json().errors[field])",
-                  "            .to.be.an(\"array\").that.is.not.empty;",
-                  "    });",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 101,\n    \"signal_strength\": -121,\n    \"temperature\": 101,\n    \"humidity\": 105,\n    \"latitude\": 91,\n    \"longitude\": 181,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 0,\n    \"upload_interval\": 1441,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "14B - Invalid Date",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Future report returns HTTP 400\", function () { pm.response.to.have.status(400); });",
-                  "pm.test(\"Future last_reported_at rejected\", function () {",
-                  "    const data = pm.response.json();",
-                  "    pm.expect(data.success).to.eql(false);",
-                  "    pm.expect(data.errors).to.have.property(\"last_reported_at\");",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2099-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "15 - Invalid Cross-field Validation",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Invalid upload interval rejected\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"upload_interval\");",
-                  "});",
-                  "",
-                  "pm.test(\"Invalid charging combination rejected\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"is_charging\");",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{negative_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 08\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{negative_serial_number}}\",\n    \"imei\": \"{{negative_imei}}\",\n    \"iccid\": \"{{negative_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": true,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 12,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator8@example.com\",\n    \"contact_phone\": \"+12025550108\",\n    \"description\": \"Negative validation testing.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Setup - Capture active seed UUID (005)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/?search=MOCK-TF600005",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "search",
-                  "value": "MOCK-TF600005"
-                }
-              ]
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set(\"active_seed_uuid\", \"\");",
-                  "pm.test(\"Active seed device is available\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "    const row = pm.response.json().results.find(d => d.device_id === \"MOCK-TF600005\");",
-                  "    pm.expect(row, \"Run python manage.py seed_devices first\").to.exist;",
-                  "    pm.expect(row.power_source).to.eql(\"BATTERY\");",
-                  "    pm.collectionVariables.set(\"active_seed_uuid\", row.id);",
-                  "});"
-                ]
-              }
+              "key": "page_size",
+              "value": "101"
             }
           ]
-        },
-        {
-          "name": "16 - PUT Missing Mutable Field",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Missing mutable field is rejected\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"device_name\");",
-                  "});"
-                ]
-              }
-            }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "29 | Setup - Capture IN_TRIP seed UUID (002)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/?search=MOCK-TF600002",
+          "host": [
+            "{{base_url}}"
           ],
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_type\": \"TF6\",\n    \"iccid\": \"0000000000000000005\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 45,\n    \"signal_strength\": -68,\n    \"temperature\": 7.1,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": false,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator5@example.com\",\n    \"contact_phone\": \"+12025550105\",\n    \"description\": \"Synthetic cold chain tracker.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/{{active_seed_uuid}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                "{{active_seed_uuid}}",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "17 - PATCH Invalid Merged State",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Invalid merged state is rejected\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.have.property(\"is_charging\");",
-                  "});"
-                ]
-              }
-            }
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
           ],
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"is_charging\": true\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/{{active_seed_uuid}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                "{{active_seed_uuid}}",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "18 - Invalid Query Parameters",
-          "event": [
+          "query": [
             {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Validation errors are returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.be.an(\"object\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/?device_type=TF7&battery_min=80&battery_max=20&ordering=invalid_field&page=0&page_size=101",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "device_type",
-                  "value": "TF7"
-                },
-                {
-                  "key": "battery_min",
-                  "value": "80"
-                },
-                {
-                  "key": "battery_max",
-                  "value": "20"
-                },
-                {
-                  "key": "ordering",
-                  "value": "invalid_field"
-                },
-                {
-                  "key": "page",
-                  "value": "0"
-                },
-                {
-                  "key": "page_size",
-                  "value": "101"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Setup - Capture IN_TRIP seed UUID (002)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/?search=MOCK-TF600002",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "search",
-                  "value": "MOCK-TF600002"
-                }
-              ]
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.collectionVariables.set(\"trip_uuid\", \"\");",
-                  "pm.test(\"IN_TRIP seed device is available\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "    const row = pm.response.json().results.find(d => d.device_id === \"MOCK-TF600002\");",
-                  "    pm.expect(row, \"Run python manage.py seed_devices first\").to.exist;",
-                  "    pm.expect(row.device_status).to.eql(\"IN_TRIP\");",
-                  "    pm.collectionVariables.set(\"trip_uuid\", row.id);",
-                  "});"
-                ]
-              }
+              "key": "search",
+              "value": "MOCK-TF600002"
             }
           ]
-        },
+        }
+      },
+      "response": [],
+      "event": [
         {
-          "name": "19 - Delete IN_TRIP Device",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 409\", function () {",
-                  "    pm.response.to.have.status(409);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Conflict errors are returned\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.be.an(\"object\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/{{trip_uuid}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                "{{trip_uuid}}",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "20 - Retrieve Soft-deleted Device",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 404\", function () {",
-                  "    pm.response.to.have.status(404);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Soft-deleted device is inaccessible\", function () {",
-                  "    pm.expect(pm.response.json().message).to.be.a(\"string\");",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/{{deleted_uuid}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                "{{deleted_uuid}}",
-                ""
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "21 - Reuse Soft-deleted Identifier",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 409\", function () {",
-                  "    pm.response.to.have.status(409);",
-                  "});",
-                  "",
-                  "pm.test(\"Response success is false\", function () {",
-                  "    pm.expect(pm.response.json().success).to.eql(false);",
-                  "});",
-                  "",
-                  "pm.test(\"Deleted identifier reuse is rejected\", function () {",
-                  "    pm.expect(pm.response.json().errors)",
-                  "        .to.be.an(\"object\").that.is.not.empty;",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"device_id\": \"{{run_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 07\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{run_serial_number}}\",\n    \"imei\": \"{{run_imei}}\",\n    \"iccid\": \"{{run_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator7@example.com\",\n    \"contact_phone\": \"+12025550107\",\n    \"description\": \"Testing reuse of deleted device identifiers.\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/devices/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "devices",
-                ""
-              ]
-            }
-          },
-          "response": []
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"trip_uuid\", \"\");",
+              "pm.test(\"IN_TRIP seed device is available\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    const row = pm.response.json().results.find(d => d.device_id === \"MOCK-TF600002\");",
+              "    pm.expect(row, \"Run python manage.py seed_devices first\").to.exist;",
+              "    pm.expect(row.device_status).to.eql(\"IN_TRIP\");",
+              "    pm.collectionVariables.set(\"trip_uuid\", row.id);",
+              "});"
+            ]
+          }
         }
       ]
+    },
+    {
+      "name": "30 | 19 - Delete IN_TRIP Device",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Conflict errors are returned\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.be.an(\"object\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/{{trip_uuid}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "{{trip_uuid}}",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "31 | 20 - Retrieve Soft-deleted Device",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Soft-deleted device is inaccessible\", function () {",
+              "    pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/{{deleted_uuid}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            "{{deleted_uuid}}",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "32 | 21 - Reuse Soft-deleted Identifier",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});",
+              "",
+              "pm.test(\"Response success is false\", function () {",
+              "    pm.expect(pm.response.json().success).to.eql(false);",
+              "});",
+              "",
+              "pm.test(\"Deleted identifier reuse is rejected\", function () {",
+              "    pm.expect(pm.response.json().errors)",
+              "        .to.be.an(\"object\").that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"device_id\": \"{{run_device_id}}\",\n    \"device_name\": \"Cold Chain Tracker 07\",\n    \"device_type\": \"TF6\",\n    \"serial_number\": \"{{run_serial_number}}\",\n    \"imei\": \"{{run_imei}}\",\n    \"iccid\": \"{{run_iccid}}\",\n    \"manufacturer\": \"Demo Devices\",\n    \"model_number\": \"TF6-PRIME\",\n    \"hardware_version\": \"1.1\",\n    \"firmware_version\": \"1.0.19\",\n    \"battery_percentage\": 85,\n    \"signal_strength\": -68,\n    \"temperature\": 5.25,\n    \"humidity\": 62.5,\n    \"latitude\": 13.034607,\n    \"longitude\": 77.623421,\n    \"location_type\": \"WIFI\",\n    \"power_source\": \"BATTERY\",\n    \"is_charging\": false,\n    \"is_online\": true,\n    \"movement_status\": \"IDLE\",\n    \"device_status\": \"AVAILABLE\",\n    \"sampling_interval\": 5,\n    \"upload_interval\": 15,\n    \"last_reported_at\": \"2026-11-30T08:30:00Z\",\n    \"manufactured_on\": \"2026-01-10\",\n    \"registered_on\": \"2026-11-01\",\n    \"contact_email\": \"operator7@example.com\",\n    \"contact_phone\": \"+12025550107\",\n    \"description\": \"Testing reuse of deleted device identifiers.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/devices/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "devices",
+            ""
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [
